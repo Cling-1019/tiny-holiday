@@ -1,14 +1,19 @@
-"""Name a tiny holiday for today (<=140 chars)."""
+"""A tiny invented holiday for today, name plus how to celebrate it."""
+
 import os
 
-LINE = "Pocket Sunshine Day: carry one small warm thing — clementine, note, compliment — and give it away by noon."
+LINE = (
+    "Pocket Sunshine Day: carry one small warm thing — a clementine, a kind "
+    "text, a song — and hand that warmth to somebody before noon."
+)
 
 
 def main() -> None:
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
